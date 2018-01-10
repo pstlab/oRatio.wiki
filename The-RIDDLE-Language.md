@@ -6,3 +6,6 @@ Overall, the language is structured so that input problems can be decomposed in 
 
 To sum up, the suggested methodology, as summarized in the above figure, consists in providing to the solver a set of compilation units containing the definition of types, methods and predicates, so as to inform the solver of the domain model within which it will have to reason. At a later time, a new compilation unit is provided to the solver containing the statements relative to the declaration of the instances, the facts and the goals. At this point, if a solution to the proposed problem exists, the solver will be able to find it and will return `true`, if not, it and will return `false`. Finally, if needed, the solution can be adapted, several times, by providing further compilation units.
 
+## An Object-Oriented Language
+
+As introduced in previous chapters, the basic core of the architecture provides an object-oriented virtual environment for the definition of objects and constraints among them. Every object in the environment is an instance of a specific _type_. There is, as will be further clear soon, an important distinction between _primitive types_ (i.e. bools, ints, reals, enums and strings) and user defined _complex types_ (e.g. rovers, trucks, locations, etc.). Before going further, however, it is worth to introduce some naming conventions.
