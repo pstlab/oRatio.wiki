@@ -1,5 +1,3 @@
-# Building oRatio
-
 The basic requirements for building oRatio are:
 
 - [Git](https://git-scm.com/)
