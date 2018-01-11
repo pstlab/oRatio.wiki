@@ -4,6 +4,8 @@
 
 #### [[The RIDDLE Language|The RIDDLE Language]]
 
-#### [[Representing Timelines|Representing Timelines]]
+##### [[Identifiers|Identifiers]]
 
-#### [[From PDDL to timelines|From PDDL to timelines]]
+##### [[Representing Timelines|Representing Timelines]]
+
+##### [[From PDDL to timelines|From PDDL to timelines]]
