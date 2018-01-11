@@ -8,6 +8,8 @@ To sum up, the suggested methodology, as summarized in the above figure, consist
 
 The basic core of the architecture provides an object-oriented virtual environment for the definition of objects and constraints among them. Every object in the environment is an instance of a specific _type_. There is, as will be further clear soon, an important distinction between [[primitive types|Primitive types]] (i.e. bools, ints, reals, enums and strings) and user defined [[complex types|Complex types]] (e.g. rovers, trucks, locations, etc.). Before going further, however, it is worth to introduce some naming conventions.
 
+## Sections
+
 * [[Identifiers|Identifiers]]
 
 * [[Primitive types|Primitive types]]
