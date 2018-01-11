@@ -16,7 +16,7 @@ sudo apt-get install cmake
 once the building requirements are installed, move to a desired folder and clone the oRatio repository
 
 ```
-git clone https://github.com/riccardodebenedictis/oRatio
+git clone https://github.com/pstlab/oRatio
 ```
 
 finally, build oRatio
@@ -33,7 +33,7 @@ make
 The easiest way to compile oRatio on Windows is through [Visual Studio](https://www.visualstudio.com/). Download and install Visual Studio, download Git and CMake. Start a Visual Studio Command prompt, move to a desired folder and clone the oRatio repository
 
 ```
-git clone https://github.com/riccardodebenedictis/oRatio
+git clone https://github.com/pstlab/oRatio
 ```
 
 finally, build oRatio
