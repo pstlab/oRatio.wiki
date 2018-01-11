@@ -7,3 +7,21 @@ Overall, the language is structured so that input problems can be decomposed in 
 To sum up, the suggested methodology, as summarized in the above figure, consists in providing to the solver a set of compilation units containing the definition of types, methods and predicates, so as to inform the solver of the domain model within which it will have to reason. At a later time, a new compilation unit is provided to the solver containing the statements relative to the declaration of the instances, the facts and the goals. At this point, if a solution to the proposed problem exists, the solver will be able to find it and will return `true`, if not, it and will return `false`. Finally, if needed, the solution can be adapted, several times, by providing further compilation units.
 
 The basic core of the architecture provides an object-oriented virtual environment for the definition of objects and constraints among them. Every object in the environment is an instance of a specific _type_. There is, as will be further clear soon, an important distinction between [[primitive types|Primitive types]] (i.e. bools, ints, reals, enums and strings) and user defined [[complex types|Complex types]] (e.g. rovers, trucks, locations, etc.). Before going further, however, it is worth to introduce some naming conventions.
+
+* [[Identifiers|Identifiers]]
+
+* [[Primitive types|Primitive types]]
+
+* [[Operators|Operators]]
+
+* [[Complex types|Complex types]]
+
+* [[Predicates|Predicates]]
+
+* [[Facts and goals|Facts and goals]]
+
+* [[Disjunctions and preferences|Disjunctions and preferences]]
+
+* [[Representing Timelines|Representing Timelines]]
+
+* [[From PDDL to timelines|From PDDL to timelines]]
