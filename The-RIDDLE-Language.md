@@ -8,7 +8,7 @@ To sum up, the suggested methodology, as summarized in the above figure, consist
 
 # An Object-Oriented Language
 
-As introduced in previous chapters, the basic core of the architecture provides an object-oriented virtual environment for the definition of objects and constraints among them. Every object in the environment is an instance of a specific _type_. There is, as will be further clear soon, an important distinction between _primitive types_ (i.e. bools, ints, reals, enums and strings) and user defined _complex types_ (e.g. rovers, trucks, locations, etc.). Before going further, however, it is worth to introduce some naming conventions.
+The basic core of the architecture provides an object-oriented virtual environment for the definition of objects and constraints among them. Every object in the environment is an instance of a specific _type_. There is, as will be further clear soon, an important distinction between _primitive types_ (i.e. bools, ints, reals, enums and strings) and user defined _complex types_ (e.g. rovers, trucks, locations, etc.). Before going further, however, it is worth to introduce some naming conventions.
 
 ## Identifiers
 
