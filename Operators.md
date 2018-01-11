@@ -1,4 +1,4 @@
-Once introduced to variables and constants, we can begin to operate with them by using \emph{operators}. We use operators to impose constraints on declared variables. The complete list of operators is described in the following.
+Once introduced to variables and constants, we can begin to operate with them by using _operators_. We use operators to impose constraints on declared variables. The complete list of operators is described in the following.
 
 **Assignment operator (`=`)** The assignment operator assigns a value to a variable. For example
 
