@@ -7,12 +7,12 @@ Note that this does not affect the structure of the language in any way. In part
 First of all, any timeline-based planning problem requires the introduction of two numeric variables which will become always accessible by any code block. Furthermore, two predicates will be introduced for representing temporal impulses and temporal intervals. In all, before the definition of any timeline-based planning problem the following code is sent to the solver:
 
 ```
-predicate ImpulsivePredicate(real at) {
+predicate Impulse(real at) {
   at >= origin;
   at <= horizon;
 }
 
-predicate IntervalPredicate(real start, real end, real duration) {
+predicate Interval(real start, real end, real duration) {
   start >= origin;
   end <= horizon;
   duration == end - start;
@@ -36,7 +36,7 @@ class Robot : StateVariable {
 }
 ```
 
-Every predicate associated to a state-variable implicitly inherit from the `IntervalPredicate`, therefore there is no need to define `start`, `end` and `duration` arguments. Furthermore, applying a rule on a derived predicate will result in the application of the `IntervalPredicate` rule.
+Every predicate associated to a state-variable implicitly inherit from the `Interval`, therefore there is no need to define `start`, `end` and `duration` arguments. Furthermore, applying a rule on a derived predicate will result in the application of the `Interval` rule.
 
 As an example, the following code
 
@@ -76,7 +76,7 @@ Notice that the sequence of the above steps is not related to the language but t
 
 ### Reusable resources
 
-Reusable resources are another predefined type offered by the solver and build on top of the basic logic core. The semantic of a reusable resource is that concurrent usages of the same resource cannot exceed the capacity of the resource. Since the sole distinctive element among the different reusable resources is the capacity, the reusable resource type is completely defined. Specifically, the reusable resource is defined as a type having a single predefined predicate called `Use` with an `amount` argument representing the amount of resource usage. The `Use` predicate inherits from the `IntervalPredicate` the `start`, `end` and `duration` arguments as well as its temporal constraints. Consequently, facts of type `Use` represent the usage of an amount of a resource in a given temporal interval. In addition, reusable resources have a single field called `capacity` which can be passed to the resource through its constructor. Finally, reusable resources has a single constructor which instantiates the capacity of the resource.
+Reusable resources are another predefined type offered by the solver and build on top of the basic logic core. The semantic of a reusable resource is that concurrent usages of the same resource cannot exceed the capacity of the resource. Since the sole distinctive element among the different reusable resources is the capacity, the reusable resource type is completely defined. Specifically, the reusable resource is defined as a type having a single predefined predicate called `Use` with an `amount` argument representing the amount of resource usage. The `Use` predicate inherits from the `Interval` the `start`, `end` and `duration` arguments as well as its temporal constraints. Consequently, facts of type `Use` represent the usage of an amount of a resource in a given temporal interval. In addition, reusable resources have a single field called `capacity` which can be passed to the resource through its constructor. Finally, reusable resources has a single constructor which instantiates the capacity of the resource.
 
 The application programming interface (API) for a reusable resource is the following:
 
@@ -89,7 +89,7 @@ class ReusableResource {
     capacity >= 0;
   }
 
-  predicate Use(real amount) : IntervalPredicate() {
+  predicate Use(real amount) : Interval {
     amount >= 0;
   }
 }
@@ -108,7 +108,7 @@ use.start >= 10;
 
 ### Consumable resources
 
-Consumable resources are another predefined type offered by the solver. The semantic of a consumable resource is that, despite productions and consumptions, its level must be within a max and a min value. Associated to consumable resources, two predefined predicates called `Produce` and `Consume` each one with its `amount` argument are intended for representing resource productions and resource consumptions. Similarly to the previous timelines, both the predicates inherit from the `IntervalPredicate`, therefore there is no need to define `start`, `end` and `duration` arguments nor to introduce temporal consistency constraints. Consumable resources have two fields called `min` and `max`, representing the minimum and maximum availability of the resource. Additionally, consumable resources have two fields called `initial_amount` and `final_amount`, representing the initial and final amount of the resource. Finally, consumable resources have a single constructor which takes four parameters representing the minimum and maximum availability of the resource and the initial and final amount of the resource.
+Consumable resources are another predefined type offered by the solver. The semantic of a consumable resource is that, despite productions and consumptions, its level must be within a max and a min value. Associated to consumable resources, two predefined predicates called `Produce` and `Consume` each one with its `amount` argument are intended for representing resource productions and resource consumptions. Similarly to the previous timelines, both the predicates inherit from the `Interval`, therefore there is no need to define `start`, `end` and `duration` arguments nor to introduce temporal consistency constraints. Consumable resources have two fields called `min` and `max`, representing the minimum and maximum availability of the resource. Additionally, consumable resources have two fields called `initial_amount` and `final_amount`, representing the initial and final amount of the resource. Finally, consumable resources have a single constructor which takes four parameters representing the minimum and maximum availability of the resource and the initial and final amount of the resource.
 
 The API for a consumable resource is the following:
 
@@ -129,11 +129,11 @@ class ConsumableResource {
     min <= max;
   }
 
-  predicate Produce(real amount) : IntervalPredicate() {
+  predicate Produce(real amount) : Interval {
     amount >= 0;
   }
 
-  predicate Consume(real amount) : IntervalPredicate() {
+  predicate Consume(real amount) : Interval {
     amount >= 0;
   }
 }
@@ -177,11 +177,11 @@ class Battery {
     min <= max;
   }
 
-  predicate Charge(real amount) : IntervalPredicate() {
+  predicate Charge(real amount) : Interval {
     amount >= 0;
   }
 
-  predicate Consume(real amount) : IntervalPredicate() {
+  predicate Consume(real amount) : Interval {
     amount >= 0;
   }
 }
