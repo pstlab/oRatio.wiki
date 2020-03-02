@@ -10,26 +10,26 @@ It is worth to notice that constraint among actions and state are not necessaril
 
 As already mentioned, agent timelines have been introduced for representing classical planning agents able to perform (durative) actions. Specifically, predicates associated to such agents are intended to represent the actions of classical planning agents. Atomic formulas associated to agents can overlap in a free way. Further constraints can be added in order to respect a classical planning rule, called _no moving targets_, which prevents two actions to overlap when they simultaneously make use of a value and one of the two is accessing the value to update it. In other words, any action which has a precondition _p_ cannot temporally overlap with an action which has an effect _&not;p_. The idea behind this rule is that any reliance on the values at the points of change is unstable. Despite this rule looks anachronistic in a model that takes into account the time, some benchmark domains exploit it to get a desired behavior. Furthermore, since durative actions are kinda like two classical actions separated by a temporal interval, the no moving targets rule applies both to the start and to the end of the actions. Practically speaking, adding the ordering constraints dictated by the no moving target rule to the start and to the end of the actions, if needed, is the main reason for introducing the `Agent` type.
 
-Similarly to state-variables, in order to define an agent it is sufficient to define a new derived type whose base type is a `PropositionalAgent`. All instances of the derived type will be, consequently, agents and the predicates defined within the new type will be considered as predicates of an agent. This allows the modeler to define agent predicates at domain definition phase. It is user's responsability, however, conversely to the state-variable case, to inherit from the `IntervalPredicate`, in order to represent durative actions, or from the `ImpulsivePredicate`, for representing classical actions.
+Similarly to state-variables, in order to define an agent it is sufficient to define a new derived type whose base type is a `PropositionalAgent`. All instances of the derived type will be, consequently, agents and the predicates defined within the new type will be considered as predicates of an agent. This allows the modeler to define agent predicates at domain definition phase. It is user's responsability, however, conversely to the state-variable case, to inherit from the `Interval`, in order to represent durative actions, or from the `Impulse`, for representing classical actions.
 
 The following code shows an example of definition of an agent. The content of the rule is omitted for sake of space.
 
 ```
 class BlocksAgent : PropositionalAgent {
 
-  predicate PickUp(Block x) : ImpulsivePredicate {
+  predicate PickUp(Block x) : Impulse {
     ...
   }
 
-  predicate PutDown(Block x) : ImpulsivePredicate {
+  predicate PutDown(Block x) : Impulse {
     ...
   }
 
-  predicate Stack(Block x, Block y) : ImpulsivePredicate {
+  predicate Stack(Block x, Block y) : Impulse {
     ...
   }
 
-  predicate Unstack(Block x, Block y) : ImpulsivePredicate {
+  predicate Unstack(Block x, Block y) : Impulse {
     ...
   }
 }
@@ -39,7 +39,7 @@ class BlocksAgent : PropositionalAgent {
 
 The last timeline which has been introduced for representing for representing classical planning problem is the _propositional state_ timeline. This timeline resembles the state of a classical planning problem.
 
-In order to define a propositional state it is sufficient to define a new derived type whose base type is a `PropositionalState`. All instances of the derived type will be, consequently, propositional states and the predicates defined within the new type will be considered as predicates of an agent. This allows the modeler to define classical planning predicates at domain definition phase. Propositional state predicates implicitly inherit from a new predicate called `PropositionalPredicate` which has a boolean argument called `polarity`. This argument is used for representing the polarity of classical planning predicates. Furthermore, `PropositionalPredicate` implicitly inherit from the `IntervalPredicate`, therefore there is no need to define `start`, `end` and `duration` arguments.
+In order to define a propositional state it is sufficient to define a new derived type whose base type is a `PropositionalState`. All instances of the derived type will be, consequently, propositional states and the predicates defined within the new type will be considered as predicates of an agent. This allows the modeler to define classical planning predicates at domain definition phase. Propositional state predicates implicitly inherit from a new predicate called `PropositionalPredicate` which has a boolean argument called `polarity`. This argument is used for representing the polarity of classical planning predicates. Furthermore, `PropositionalPredicate` implicitly inherit from the `Interval`, therefore there is no need to define `start`, `end` and `duration` arguments.
 
 The `PropositionalState` type has been provided for adding implicit constraints consisting in the threats as defined in partial order planning. Specifically, ordering constraints will be added between two atoms if their arguments, except fro the `polarity`, unify and the two atoms overlap in time.
 
@@ -148,7 +148,7 @@ class BlocksAgent : PropositionalAgent {
 
   BlocksAgent() : propositional_state(new BlocksState(this)) {}
 
-  predicate Pick_up(Block x) : ImpulsivePredicate {
+  predicate Pick_up(Block x) : Impulse {
     goal clear_x = new propositional_state.Clear(polarity:true, x:x);
     clear_x.start <= at - 1;
     clear_x.end >= at;
